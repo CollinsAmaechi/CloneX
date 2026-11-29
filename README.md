@@ -18,7 +18,7 @@ APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Publish a GitHub Release
 
-Push a version tag to trigger an automated build and publish the APK as a GitHub Release asset:
+To publish the initial `v1.0.0` release, the repository's release workflow builds the APK and creates the tag and GitHub Release automatically. Later releases can be triggered by pushing a new version tag:
 
 ```bash
 git tag v1.0.0

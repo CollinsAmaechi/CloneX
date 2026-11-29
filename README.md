@@ -16,6 +16,17 @@ gradle assembleDebug
 
 APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Publish a GitHub Release
+
+Push a version tag to trigger an automated build and publish the APK as a GitHub Release asset:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow creates a release with generated release notes and attaches `CloneX-v1.0.0-debug.apk` (with the version matching the tag). Releases are published from version tags matching `v*`.
+
 ## Current implementation
 
 - Compose-based app selection UI
@@ -24,7 +35,7 @@ APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 - Passes selected package names to the profile-owner receiver
 - Calls `DevicePolicyManager.installExistingPackage()` from the newly provisioned profile owner
 - Stores per-package install success/failure results inside the work profile
-- GitHub Actions debug APK build workflow
+- GitHub Actions debug APK build and tag-based GitHub Release publishing
 
 ## Important limitations
 

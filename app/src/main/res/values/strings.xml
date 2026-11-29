@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">CloneX</string>
+    <string name="admin_description">Creates and manages a separate Android work profile for isolated app installations.</string>
+</resources>

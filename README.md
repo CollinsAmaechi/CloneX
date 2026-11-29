@@ -16,26 +16,21 @@ gradle assembleDebug
 
 APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Publish a GitHub Release
+## Download a CI build
 
-To publish the initial `v1.0.0` release, the repository's release workflow builds the APK and creates the tag and GitHub Release automatically. Later releases can be triggered by pushing a new version tag:
+Every push to `main`, pull request targeting `main`, or version tag matching `v*` triggers the Android build workflow. When the workflow succeeds, download the `CloneX-debug-apk` artifact from that run's **Actions → Artifacts** section. Artifacts are retained for 30 days.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-The workflow creates a release with generated release notes and attaches `CloneX-v1.0.0-debug.apk` (with the version matching the tag). Releases are published from version tags matching `v*`.
+GitHub Releases are not currently published automatically. The CI workflow is intentionally kept focused on building and verifying the APK.
 
 ## Current implementation
 
 - Compose-based app selection UI
 - Enumerates launchable apps visible to the personal profile
-- Requests Android managed work-profile provisioning
+- Requests Android managed-work-profile provisioning
 - Passes selected package names to the profile-owner receiver
 - Calls `DevicePolicyManager.installExistingPackage()` from the newly provisioned profile owner
 - Stores per-package install success/failure results inside the work profile
-- GitHub Actions debug APK build and tag-based GitHub Release publishing
+- GitHub Actions build, APK verification, and artifact upload
 
 ## Important limitations
 

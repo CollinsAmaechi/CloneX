@@ -1,4 +1,4 @@
-package com.collinsamachi.clonex
+package com.collinsamachi.clonex.data
 
 import android.graphics.drawable.Drawable
 

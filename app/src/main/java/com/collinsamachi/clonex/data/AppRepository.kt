@@ -2,6 +2,7 @@ package com.collinsamachi.clonex.data
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 
 class AppRepository(private val context: Context) {
